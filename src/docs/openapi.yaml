@@ -1,0 +1,130 @@
+openapi: 3.0.0
+info:
+  title: Enterprise Application API
+  description: API documentation for the enterprise application
+  version: '1.0'
+servers:
+  - url: http://localhost:3000
+paths:
+  /api/posts/spotlight:
+    get:
+      summary: Retrieve current spotlight post
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  userId:
+                    type: string
+                  content:
+                    type: string
+                  contentType:
+                    type: string
+                  createdAt:
+                    type: string
+                  views:
+                    type: integer
+                  comments:
+                    type: integer
+  /api/posts:
+    post:
+      summary: Create a new post
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                content:
+                  type: string
+                contentType:
+                  type: string
+      responses:
+        '201':
+          description: Post created
+  /api/posts/random:
+    get:
+      summary: Retrieve a random post
+      responses:
+        '200':
+          description: Successful operation
+  /api/users/{id}/vandalize:
+    post:
+      summary: Vandalize a user's profile
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Profile vandalized
+  /api/users/{id}/friends:
+    get:
+      summary: Get user's friends list
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful operation
+    post:
+      summary: Add a friend
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                friendId:
+                  type: string
+      responses:
+        '200':
+          description: Friend added
+  /api/search:
+    get:
+      summary: Search for posts or users
+      parameters:
+        - name: query
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful operation
+  /api/users/{id}:
+    get:
+      summary: Retrieve user profile
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful operation
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

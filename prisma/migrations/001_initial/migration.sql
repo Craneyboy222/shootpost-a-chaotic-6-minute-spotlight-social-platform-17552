@@ -1,0 +1,35 @@
+/* Initial migration */
+CREATE TABLE Users (
+    id SERIAL PRIMARY KEY,
+    username VARCHAR(255) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    profileDecorations JSONB,
+    friendsList JSONB,
+    createdAt TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE Posts (
+    id SERIAL PRIMARY KEY,
+    userId INT REFERENCES Users(id) ON DELETE CASCADE,
+    content TEXT NOT NULL,
+    contentType VARCHAR(50),
+    createdAt TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    views INT DEFAULT 0,
+    comments INT DEFAULT 0
+);
+
+CREATE TABLE Comments (
+    id SERIAL PRIMARY KEY,
+    postId INT REFERENCES Posts(id) ON DELETE CASCADE,
+    userId INT REFERENCES Users(id) ON DELETE CASCADE,
+    content TEXT NOT NULL,
+    createdAt TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE ProfileDecorations (
+    id SERIAL PRIMARY KEY,
+    userId INT REFERENCES Users(id) ON DELETE CASCADE,
+    type VARCHAR(50),
+    content JSONB,
+    createdAt TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);

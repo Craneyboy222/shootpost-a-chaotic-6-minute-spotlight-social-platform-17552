@@ -1,0 +1,12 @@
+{
+  "security": {
+    "jwtSecret": "your_secure_jwt_secret",
+    "encryptionAlgorithm": "aes-256-cbc"
+  },
+  "performance": {
+    "cacheStrategy": "memory"
+  },
+  "scalability": {
+    "maxConnections": 1000
+  }
+}

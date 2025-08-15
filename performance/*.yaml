@@ -1,0 +1,33 @@
+load_balancer:
+  strategy: round_robin
+  auto_scale:
+    min_instances: 2
+    max_instances: 10
+    cpu_threshold: 70
+
+cdn:
+  provider: cloudflare
+  assets:
+    - /static/css
+    - /static/js
+    - /images
+
+monitoring:
+  tools:
+    - newrelic
+    - datadog
+
+performance_testing:
+  tools:
+    - artillery
+    - locust
+  scenarios:
+    - url: "/api/posts/spotlight"
+      method: GET
+      weight: 5
+    - url: "/api/posts/random"
+      method: GET
+      weight: 3
+    - url: "/api/users/:id/vandalize"
+      method: POST
+      weight: 2

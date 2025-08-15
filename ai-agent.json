@@ -1,0 +1,10 @@
+{
+  "features": {
+    "aiModeration": true,
+    "recommendationEngine": false
+  },
+  "analytics": {
+    "userBehaviorTracking": true,
+    "realTimeAnalytics": false
+  }
+}

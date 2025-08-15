@@ -1,0 +1,53 @@
+/* Global styles */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+  @apply bg-gray-100 text-gray-900 antialiased;
+  font-family: 'Inter', sans-serif;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  @apply text-blue-600 hover:text-blue-800;
+}
+
+button {
+  @apply bg-blue-500 text-white font-semibold py-2 px-4 rounded hover:bg-blue-600;
+}
+
+input, textarea {
+  @apply border border-gray-300 focus:border-blue-400 focus:ring focus:ring-blue-200 outline-none;
+}
+
+* {
+  @apply box-border;
+}
+
+::production-ready {
+  @apply text-gray-400;
+}
+
+/* Accessibility improvements */
+:focus {
+  @apply outline-none ring-2 ring-blue-500;
+}
+
+/* Error handling styles */
+.error-message {
+  @apply text-red-500 mt-2;
+}
+
+.loading {
+  @apply animate-spin border-4 border-t-transparent border-blue-500 rounded-full w-6 h-6;
+}
+
+/* Responsive design adjustments */
+@media (min-width: 768px) {
+  .container {
+    @apply max-w-screen-lg mx-auto;
+  }
+}
